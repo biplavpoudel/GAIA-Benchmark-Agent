@@ -33,13 +33,8 @@ def build_graph(llm_provider: str = "gemma"):
             ),
             verbose=True,
         )
-    elif llm_provider == "openai" :
-        llm = ChatOpenAI(
-            model="gpt-4o",
-            temperature=0,
-            max_retries=3,
-            timeout=60
-        )
+    elif llm_provider == "openai":
+        llm = ChatOpenAI(model="gpt-4o", temperature=0, max_retries=3, timeout=60)
     elif llm_provider == "gemma":
         llm = ChatGoogleGenerativeAI(
             model="gemini/gemini-2.0-flash-lite-001", temperature=0.1
@@ -216,9 +211,7 @@ if __name__ == "__main__":
     answer = response["messages"][-1].content
     pattern = r"<think>(.*?)</think>"
     print(f"DEBUG: Agent is returning response from the graph: {answer}\n")
-    answer = re.sub(
-        pattern=pattern, repl="", string=answer, flags=re.DOTALL
-    )
+    answer = re.sub(pattern=pattern, repl="", string=answer, flags=re.DOTALL)
     # Strip everything before 'FINAL ANSWER:'
     cleaned_answer = re.sub(r".*?FINAL ANSWER:\s*", "", answer, flags=re.DOTALL)
     print(f"DEBUG: Cleaned answer is: {cleaned_answer}\n\n\n\n\n")

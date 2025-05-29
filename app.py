@@ -30,9 +30,7 @@ class BasicAgent:
         answer = response["messages"][-1].content
         pattern = r"<think>(.*?)</think>"
         print(f"DEBUG: Agent is returning response from the graph: {answer}\n")
-        answer = re.sub(
-            pattern=pattern, repl="", string=answer, flags=re.DOTALL
-        )
+        answer = re.sub(pattern=pattern, repl="", string=answer, flags=re.DOTALL)
         # Strip everything before 'FINAL ANSWER:'
         cleaned_answer = re.sub(r".*?FINAL ANSWER:\s*", "", answer, flags=re.DOTALL)
         print(f"DEBUG: Cleaned answer is: {cleaned_answer}\n\n\n\n\n")
